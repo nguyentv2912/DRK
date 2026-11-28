@@ -904,7 +904,10 @@ def terminal(c, oy, t, cam):
     c.drawCircle(cxh, cy_, 9, P(hexc(COL["text"], .25)))
     c.drawCircle(cxh, cy_, 5, P(hexc(COL["text"])))
     lab = f"{p:.{axd}f}"
-    pr_r = skia.Rect.MakeXYWH(PR + 2, cy_ - 20, x0 + CARD_W - PR - 10, 40)
+    # tag grows leftwards (right edge fixed) so long micro-cap prices (8+ decimals) stay inside it
+    pr_right = x0 + CARD_W - 8
+    pr_w = max(pr_right - (PR + 2), tw(lab, 23, 700) + 20)
+    pr_r = skia.Rect.MakeLTRB(pr_right - pr_w, cy_ - 20, pr_right, cy_ + 20)
     c.drawRoundRect(pr_r, 8, 8, P(cc))
     text(c, lab, pr_r.centerX(), cy_ - 9, 23, 700, hexc("#04140C" if lastc["c"] >= lastc["o"] else "#FFFFFF"), align="c",
          container=(pr_r.left() - 2, pr_r.top(), pr_r.right() + 2, pr_r.bottom()), kind="axis")
