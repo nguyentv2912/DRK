@@ -49,7 +49,7 @@ h = SC["hero"]
 A += ["", "## Chart data (hero pool)", "",
       f"- Status: **{oh['status']}** · source `{oh['source']}` · fetched {oh.get('fetched_at')}",
       f"- {oh['symbol']} · mint `{oh['mint']}` · pool `{oh['pool']}` · {oh['aggregate_minutes']}m candles",
-      f"- Video window: {len(h['candles'])} candles, {dt.datetime.utcfromtimestamp(h['candles'][0]['t']):%Y-%m-%d %H:%M} → {dt.datetime.utcfromtimestamp(h['candles'][-1]['t']):%H:%M} UTC; byte-identical to the fetched rows (critic check).",
+      f"- Video window: {len(h['candles'])} candles, {dt.datetime.fromtimestamp(h["candles"][0]["t"], dt.timezone.utc):%Y-%m-%d %H:%M} → {dt.datetime.fromtimestamp(h["candles"][-1]["t"], dt.timezone.utc):%H:%M} UTC; byte-identical to the fetched rows (critic check).",
       "- The forming candle is animated from its real open to its real close inside its real high/low; no prices outside the fetched OHLC are drawn.",
       "- EMA7/EMA20/RSI14 computed from the real closes including pre-window history.",
       "- Hero candidate scoring: " + ", ".join(f"{c['symbol']} ({c['candles']} candles{', score ' + str(c['score']) if 'score' in c else ', too short'})" for c in oh.get("candidates", [])), "",
