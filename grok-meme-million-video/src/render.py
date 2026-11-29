@@ -44,9 +44,9 @@ def eout(x):
     return 1 - (1 - x) ** 3
 
 
-def spring(x):  # overshoot settle
-    x = clamp(x)
-    return 1 - math.exp(-6 * x) * math.cos(9 * x) if x < 1 else 1.0
+def spring(x):  # well-damped settle: ~3 % overshoot (the old 12 % overshoot made a 1-frame
+    x = clamp(x)  # edge-energy spike in the banner zone that the critic flags as a ghost flash)
+    return 1 - math.exp(-8 * x) * math.cos(7 * x) if x < 1 else 1.0
 
 
 def lerp(a, b, k):
@@ -808,6 +808,8 @@ def terminal(c, oy, t, cam):
         sl = [s for s in sl if s]
         los.append(min(s["l"] for s in sl)); his.append(max(s["h"] for s in sl))
     lo, hi = sum(los) / len(los), sum(his) / len(his)
+    # never let the smoothing lag hide the current frame's candles (spikes)
+    lo, hi = min(lo, los[0]), max(hi, his[0])
     pad = (hi - lo) * .10
     lo, hi = lo - pad, hi + pad
     yof = lambda v: PB - (v - lo) / (hi - lo) * (PB - PT)
@@ -889,7 +891,7 @@ def terminal(c, oy, t, cam):
     text(c, f"RSI14 {rs:.1f}", lx + lw + lw2 + 48, ly, 23, 600, hexc(COL["text2"]), container=cont)
     legend_rect = (lx - 4, ly - 6, lx + lw + lw2 + 48 + tw(f"RSI14 {rs:.1f}", 23, 600) + 4, ly + 30)
     # current price line + crosshair
-    cy_ = yof(p)
+    cy_ = clamp(yof(p), PT, PB)
     lastc = candle_state(min(NC - 1, int(math.floor(f))), f) or HC[last]
     cc = hexc(COL["pos"] if lastc["c"] >= lastc["o"] else COL["neg"])
     dash = P(cc, 2)
@@ -902,7 +904,10 @@ def terminal(c, oy, t, cam):
     c.drawCircle(cxh, cy_, 9, P(hexc(COL["text"], .25)))
     c.drawCircle(cxh, cy_, 5, P(hexc(COL["text"])))
     lab = f"{p:.{axd}f}"
-    pr_r = skia.Rect.MakeXYWH(PR + 2, cy_ - 20, x0 + CARD_W - PR - 10, 40)
+    # tag grows leftwards (right edge fixed) so long micro-cap prices (8+ decimals) stay inside it
+    pr_right = x0 + CARD_W - 8
+    pr_w = max(pr_right - (PR + 2), tw(lab, 23, 700) + 20)
+    pr_r = skia.Rect.MakeLTRB(pr_right - pr_w, cy_ - 20, pr_right, cy_ + 20)
     c.drawRoundRect(pr_r, 8, 8, P(cc))
     text(c, lab, pr_r.centerX(), cy_ - 9, 23, 700, hexc("#04140C" if lastc["c"] >= lastc["o"] else "#FFFFFF"), align="c",
          container=(pr_r.left() - 2, pr_r.top(), pr_r.right() + 2, pr_r.bottom()), kind="axis")
@@ -966,7 +971,12 @@ def terminal(c, oy, t, cam):
                 cand += [anchor_y - 22 - ph - dyk * 12, anchor_y + 60 + dyk * 12]
         chosen = None
         xs_c = [px_] + [clamp(xx + d, PL + 4, PR - pw - 4) for d in (24, -pw - 24, 60, -pw - 60)]
-        for py_, pxx in [(a_, b_) for b_ in xs_c for a_ in cand]:
+        # spikes near the plot edge: also try pills further left/right of the marker
+        xs_c += [clamp(xx + d, PL + 4, PR - pw - 4) for d in (-pw - 100, 100, -pw - 150, 150, -pw - 220, 220)]
+        # last resort: pill beside the marker (same height), left or right of the triangle
+        side = [(anchor_y - ph / 2 + k, clamp(xx + d, PL + 4, PR - pw - 4)) for k in (0, -12, 12, -24, 24, -36, 36)
+                for d in (-pw - 22, 22, -pw - 60, 60)]
+        for py_, pxx in [(a_, b_) for b_ in xs_c for a_ in cand] + side:
             rr = (pxx, py_, pxx + pw, py_ + ph)
             if rr[1] < PT - 36 or rr[3] > PB + 8:
                 continue
@@ -1016,10 +1026,17 @@ def terminal(c, oy, t, cam):
         c.drawRoundRect(r, 18, 18, P(hexc(COL["pos"] if hl else COL["line"], .9 if hl else 1), 2))
         tc = (r.left(), r.top(), r.right(), r.bottom())
         logo(c, tk["mint"], tx + 34, ty + 34, 22)
-        symb = tk["symbol"][:7]
-        text(c, symb, tx + 66, ty + 18, 27, 700, container=tc)
         chg = tk["price_change_h24"] / 100
-        text(c, pct(chg, 1 if abs(chg) < 10 else 0), r.right() - 14, ty + 20, 23, 700, hexc(COL["pos"] if chg >= 0 else COL["neg"]), align="r", container=tc)
+        if abs(chg) >= 100:  # >= 10,000 %: compact as +26.4k%
+            chs = ("+" if chg >= 0 else "") + f"{chg*100/1000:.1f}k%"
+        else:
+            chs = pct(chg, 1 if abs(chg) < 10 else 0)
+        cw = tw(chs, 23, 700)
+        symb = tk["symbol"][:7]
+        while len(symb) > 3 and tx + 66 + tw(symb, 27, 700) + 10 > r.right() - 14 - cw:
+            symb = symb[:-1]
+        text(c, symb, tx + 66, ty + 18, 27, 700, container=tc)
+        text(c, chs, r.right() - 14, ty + 20, 23, 700, hexc(COL["pos"] if chg >= 0 else COL["neg"]), align="r", container=tc)
         text(c, "$" + fprice(tk["price_usd"]), tx + 16, ty + 64, 23, 600, hexc(COL["text"]), container=tc)
         text(c, "V " + compact(tk["volume_h24"]).lstrip("$"), r.right() - 14, ty + 64, 22, 500, hexc(COL["text2"]), align="r", container=tc)
     snap_t = dt.datetime.strptime(SNAP["snapshot_finished_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%b %d %H:%M UTC")
