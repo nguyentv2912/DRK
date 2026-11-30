@@ -1,0 +1,29 @@
+# Backtest chiến lược quỹ crypto
+
+Kiểm tra lại các chiến lược trong kế hoạch quỹ (Core + Alpha) trên dữ liệu thật của Binance.
+
+| Chiến lược | File | Mô tả |
+|---|---|---|
+| Core | `strategies.core_hold` | BTC 60% / ETH 40%, tái cân bằng hằng ngày |
+| Arbitrage funding | `strategies.funding_arbitrage` | Mua spot + bán khống perp cùng giá trị, thu funding. Chỉ vào lệnh khi funding trung bình 7 ngày > 0,01%/ngày |
+| Trend-following | `strategies.trend_following` | 12 coin lớn, SMA 20/100, mục tiêu biến động 40%/năm, chỉ long |
+| Quỹ | `strategies.combine` | 35% Core, 35% Arbitrage, 25% Trend, 5% tiền mặt, tái cân bằng hằng tháng |
+
+## Chạy
+
+```bash
+pip install pandas numpy matplotlib pytest
+python run_backtest.py                      # 2020-01-01 đến 2026-10-31
+python run_backtest.py --start 2022-01-01   # đổi giai đoạn
+python -m pytest -q tests                   # kiểm tra không nhìn trước tương lai
+```
+
+Lần chạy đầu tiên sẽ tải khoảng 2.000 file dữ liệu từ `data.binance.vision` và `data-api.binance.vision` vào `data_cache/` (mất 10–15 phút). Những lần sau đọc từ cache. Kết quả được lưu vào `ket_qua/`: `chi_so.csv`, `theo_nam.csv`, `equity.csv` và `equity.png`.
+
+## Giả định và giới hạn
+
+- Tín hiệu luôn dịch 1 ngày: quyết định dựa trên giá đóng cửa hôm qua, nắm giữ hôm nay.
+- Phí: trend 0,1% trên giá trị giao dịch; arbitrage 0,06% mỗi lần vào hoặc ra cả hai chân. Có thể đổi bằng `--fee-trend` và `--fee-arb`.
+- Danh sách coin là các coin lớn **hiện nay**, nên kết quả bị thiên lệch người sống sót (survivorship bias): các coin đã chết như LUNA hay FTT không có trong danh sách. Thực tế có thể kém hơn.
+- Chưa tính: lãi trên tiền ký quỹ, rủi ro sàn sập, thanh lý khi giá biến động mạnh trong ngày, thuế.
+- Backtest không phải thành tích thật. Không đưa con số này vào pitch deck như thành tích của quỹ.
