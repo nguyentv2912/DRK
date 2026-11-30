@@ -42,3 +42,13 @@ def test_combine_keeps_cash_flat():
 def test_metrics_drawdown():
     r = pd.Series([0.1, -0.5, 0.2], index=_idx(3))
     assert abs(metrics.max_drawdown(r) + 0.5) < 1e-12
+
+
+def test_universe_uses_only_past_volume():
+    import council as cc
+    idx = pd.date_range("2024-01-01", periods=200, freq="D")
+    close = pd.DataFrame({"A": 1.0, "B": 1.0}, index=idx)
+    qvol = pd.DataFrame({"A": 100.0, "B": 1.0}, index=idx)
+    qvol.loc["2024-07-01":, "B"] = 1e9  # B bùng nổ từ 1/7: tháng 7 chưa được biết trước
+    e = cc.point_in_time_universe(qvol, close, top=1, min_history=10)
+    assert e.loc["2024-07-01", "A"] and not e.loc["2024-07-01", "B"]

@@ -27,3 +27,14 @@ Lần chạy đầu tiên sẽ tải khoảng 2.000 file dữ liệu từ `data.
 - Danh sách coin là các coin lớn **hiện nay**, nên kết quả bị thiên lệch người sống sót (survivorship bias): các coin đã chết như LUNA hay FTT không có trong danh sách. Thực tế có thể kém hơn.
 - Chưa tính: lãi trên tiền ký quỹ, rủi ro sàn sập, thanh lý khi giá biến động mạnh trong ngày, thuế.
 - Backtest không phải thành tích thật. Không đưa con số này vào pitch deck như thành tích của quỹ.
+
+## Phiên bản theo quyết định hội đồng (`run_council.py`)
+
+```bash
+python run_council.py   # kết quả lưu vào ket_qua_hoi_dong/
+```
+
+1. **Bộ lọc SMA200:** BTC dưới đường trung bình 200 ngày thì Core giảm từ 35% xuống 15% vốn.
+2. **Ngân sách rủi ro:** Arbitrage cố định 40% vốn; Core và Trend chia 55% còn lại sao cho rủi ro hai bên bằng nhau (nghịch đảo biến động 90 ngày).
+3. **Bỏ thiên lệch người sống sót:** mỗi đầu tháng chọn 12 coin có khối lượng 30 ngày lớn nhất từ 42 coin, gồm cả LUNA, FTT, WAVES, MATIC, EOS... Danh sách 42 coin vẫn do người chọn nên còn sót một phần thiên lệch.
+4. **Kiểm tra ngoài mẫu:** tham số trend (20/50) và ngưỡng arbitrage được chọn trên 2020-2023, kiểm tra trên 2024-2026.

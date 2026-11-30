@@ -42,6 +42,7 @@ def trend_following(
     max_weight: float = 0.25,
     fee: float = 0.001,
     allow_short: bool = False,
+    eligible: pd.DataFrame | None = None,
 ) -> tuple[pd.Series, pd.DataFrame]:
     """Theo xu hướng trên nhiều coin, khối lượng theo mục tiêu biến động.
 
@@ -49,8 +50,9 @@ def trend_following(
     - Mỗi coin được cấp mức rủi ro bằng nhau: trọng số = target_vol / (biến động 30 ngày * số coin đang có dữ liệu),
       giới hạn ở `max_weight`, tổng đòn bẩy không quá 1.
     - Phí `fee` tính trên giá trị giao dịch mỗi ngày (taker 0,1% gồm trượt giá).
+    - `eligible`: bảng True/False (ngày x coin) các coin được phép giao dịch, đã chọn bằng dữ liệu quá khứ.
     """
-    rets = prices.pct_change()
+    rets = prices.pct_change(fill_method=None)
     sma_f = prices.rolling(fast).mean()
     sma_s = prices.rolling(slow).mean()
     up = (sma_f > sma_s) & (prices > sma_s)
@@ -58,8 +60,12 @@ def trend_following(
     if allow_short:
         down = (sma_f < sma_s) & (prices < sma_s)
         sig = sig - down.astype(float)
+    if eligible is not None:
+        sig = sig * eligible.reindex_like(sig).fillna(False).astype(float)
+        n_live = eligible.sum(axis=1).clip(lower=1)
+    else:
+        n_live = prices.notna().sum(axis=1).clip(lower=1)
     vol = rets.rolling(vol_window).std() * np.sqrt(365)
-    n_live = prices.notna().sum(axis=1).clip(lower=1)
     raw_w = (target_vol / vol).div(n_live, axis=0).clip(upper=max_weight) * sig
     gross = raw_w.abs().sum(axis=1)
     w = raw_w.div(gross.clip(lower=1.0), axis=0).fillna(0.0)

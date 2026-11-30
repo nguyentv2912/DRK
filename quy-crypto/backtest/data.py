@@ -130,3 +130,65 @@ def load_universe(symbols: list[str], start: str, end: str) -> dict[str, pd.Data
         out[sym] = df
         print(f"  {sym}: spot {spot.notna().sum()} ngày, perp {perp.notna().sum()} ngày, funding {fund.notna().sum()} ngày")
     return out
+
+
+SPOT_VISION = "https://data.binance.vision/data/spot/monthly/klines"
+
+
+def _spot_month(symbol: str, m: str) -> pd.DataFrame | None:
+    name = f"{symbol}-1d-{m}"
+    local = CACHE / "vision_spot" / f"{name}.zip"
+    if local.exists():
+        raw = local.read_bytes()
+        if not raw:
+            return None
+    else:
+        raw = _get(f"{SPOT_VISION}/{symbol}/1d/{name}.zip")
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_bytes(raw or b"")  # file rỗng = tháng không có dữ liệu
+        if raw is None:
+            return None
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        with z.open(z.namelist()[0]) as fh:
+            df = pd.read_csv(fh, header=None)
+    if not str(df.iloc[0, 0]).isdigit():
+        df = df.iloc[1:]
+    return df
+
+
+def spot_vision(symbol: str, start: str, end: str) -> pd.DataFrame:
+    """Giá đóng cửa và khối lượng USDT spot theo ngày, kể cả coin đã bị hủy niêm yết.
+
+    Từ 2025 Binance ghi thời gian bằng micro giây; hàm tự đổi về mili giây.
+    """
+    frames = [f for f in (_spot_month(symbol, m) for m in _months(start, end)) if f is not None]
+    if not frames:
+        return pd.DataFrame(columns=["close", "qvol"])
+    df = pd.concat(frames, ignore_index=True)
+    ts = df[0].astype("int64")
+    ts = ts.where(ts < 10**14, ts // 1000)
+    out = pd.DataFrame(
+        {"close": df[4].astype(float).values, "qvol": df[7].astype(float).values},
+        index=pd.to_datetime(ts, unit="ms").dt.normalize(),
+    )
+    return out[~out.index.duplicated()].sort_index()
+
+
+def load_spot_universe(symbols: list[str], start: str, end: str, workers: int = 16):
+    """Tải song song. Trả về (giá đóng cửa, khối lượng USDT), mỗi cái là DataFrame ngày x coin.
+
+    Ngày coin không giao dịch để trống (không điền giá cũ), nên lợi nhuận qua khoảng trống là NaN.
+    Ví dụ LUNA: ngừng giao dịch 5/2022, sau đó mã LUNAUSDT được dùng cho đồng LUNA mới.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    jobs = [(s, m) for s in symbols for m in _months(start, end)]
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(lambda j: _spot_month(*j), jobs))
+    full = pd.date_range(start, end, freq="D")
+    close, qvol = {}, {}
+    for s in symbols:
+        d = spot_vision(s, start, end)
+        close[s] = d["close"].reindex(full)
+        qvol[s] = d["qvol"].reindex(full)
+    return pd.DataFrame(close), pd.DataFrame(qvol)
