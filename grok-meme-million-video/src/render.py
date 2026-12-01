@@ -1417,17 +1417,22 @@ def end_card(c, t):
     yk = (1 - eout(k)) * 30
     draw_coin(c, W / 2, 560 + yk + 10 * math.sin(t * 3), 165, .55 * math.sin((t - END_T) * 2.2) + .25 * (1 - k), None, alpha=a)
     c.saveLayerAlpha(None, int(255 * a))
-    text(c, CFG["title_lines"][0], W / 2, 860 + yk, 84, 900, align="c", disp=True, kind="title")
+    text(c, CFG["title_lines"][0], W / 2, 856 + yk, 94, 900, align="c", disp=True, kind="title")
     t2 = CFG["title_lines"][1]
     w2 = tw(t2, 124, 900, True)
     f = font(124, 900, True)
-    sh = skia.GradientShader.MakeLinear([skia.Point(W / 2 - w2 / 2, 0), skia.Point(W / 2 + w2 / 2, 0)], [hexc("#7CFFC4"), hexc(COL["pos"]), hexc("#0FB872")])
+    sh = skia.GradientShader.MakeLinear([skia.Point(W / 2 - w2 / 2, 0), skia.Point(W / 2 + w2 / 2, 0)], [hexc("#A6FFD6"), hexc("#3FE6A0"), hexc(COL["pos"])])
     c.drawString(t2, W / 2 - w2 / 2, 990 + yk + f.getMetrics().fCapHeight, f, P(hexc(COL["pos"]), shader=sh))
     reg("title", t2, (W / 2 - w2 / 2, 990 + yk, W / 2 + w2 / 2, 990 + yk + 120))
     cap_r = skia.Rect.MakeXYWH(W / 2 - w2 / 2, 980 + yk, w2, 130)
     c.save(); c.clipRect(cap_r); sheen(c, cap_r, seg(t, END_T + .5, END_T + 1.2)); c.restore()
     # final numbers
-    py = 1200 + yk
+    sub = f"AI bot · ${HERO['symbol']} + Solana memes · 5 agents"
+    ss = 34
+    while ss > 24 and tw(sub, ss, 600) > W - 160:
+        ss -= 1
+    text(c, sub, W / 2, 1150 + yk, ss, 600, hexc(COL["text"]), align="c")
+    py = 1222 + yk
     box = skia.Rect.MakeXYWH(90, py, W - 180, 290)
     c.drawRoundRect(box, 36, 36, P(hexc(COL["card"], .92)))
     c.drawRoundRect(box, 36, 36, P(hexc(COL["pos"], .45), 2))
