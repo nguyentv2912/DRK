@@ -1,0 +1,183 @@
+<title>Danh mục sản phẩm quỹ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product shelf an asset manager hands to investors and partners
+   IDEA the EU key information document: every product sits on the 1–7 risk scale, then gets its own factsheet
+   PICTURE a full-width 7-step risk ladder with each product placed on its step, a launch timeline beneath
+   COLOUR white ground, black ink, concrete #d8d8d4 planes, safety yellow on the flagship only
+   TYPE Be Vietnam Pro 600 for titles + Be Vietnam Pro 400 text (Vietnamese diacritics)
+   LAYOUT title across the top, ladder full width under it, timeline strip; factsheets in 3/2/1 columns; table last */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#55565a,#a5a6a2);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#c9c9c4,#3b3b38);--y:#ffe600;--yink:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane2)}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:600}
+h3{font-size:20px;line-height:1.2;margin:0;font-weight:600}
+p{margin:0}
+.lead{color:var(--mute);max-width:66ch}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpis div{background:var(--bg);padding:12px 14px}
+.kpis b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.kpis span{font-size:13px;color:var(--mute)}
+.ladder{margin-top:32px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink)}
+.step{border-right:1px solid var(--line);padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;min-height:210px}
+.step:last-child{border-right:0}
+.step .n{font-size:34px;font-weight:700;line-height:1}
+.step .band-l{font-size:13px;color:var(--mute)}
+.step .bar{height:8px;background:var(--ink);opacity:.15}
+.chip{font-size:14px;line-height:1.3;padding:8px 10px;background:var(--plane);border-radius:4px}
+.chip b{display:block;font-size:14px}
+.chip span{font-size:13px;color:var(--mute)}
+.chip.flag{background:var(--y);color:var(--yink)}
+.chip.flag span{color:#3a3a3a}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
+.tl{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.tl div{padding:10px 12px 0 0;border-left:1px solid var(--line);padding-left:10px}
+.tl b{font-size:22px;letter-spacing:-.02em}
+.tl p{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sheet.flag{border:2px solid var(--ink)}
+.sheet .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.type{font-size:13px;color:var(--mute)}
+.risk{display:flex;gap:3px;flex-shrink:0}
+.risk i{width:16px;height:22px;border:1px solid var(--ink);font-style:normal;font-size:11px;display:grid;place-items:center}
+.risk i.on{background:var(--ink);color:var(--bg)}
+.sheet .goal{font-size:15px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+dt{color:var(--mute)}
+dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.stats div{background:var(--plane2);padding:8px 10px}
+.stats b{display:block;font-size:20px;white-space:nowrap}
+.stats span{font-size:12.5px;color:var(--mute)}
+.warn{font-size:13.5px;color:var(--mute);border-left:3px solid var(--ink);padding-left:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.num{white-space:nowrap}
+.note{font-size:13.5px;color:var(--mute);max-width:90ch}
+.note p+p{margin-top:6px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:1fr}}
+@media(max-width:760px){.ladder{grid-template-columns:1fr;border-top:0}.step{border-right:0;border-top:1px solid var(--line);min-height:0;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:start}.step .bar{display:none}.step .n{grid-row:span 3}.tl{grid-template-columns:1fr}.tl div{border-left:0;border-top:1px solid var(--line);padding:10px 0}.scale{display:none}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.kpis b{font-size:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+
+<section class="band">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Sáu sản phẩm, từ thu nhập ổn định đến nắm giữ crypto trọn vẹn</h1>
+      <p class="lead">Danh mục đề xuất cho tập đoàn: hai quỹ chủ động, ba sản phẩm nắm giữ thụ động theo mô hình Grayscale, và một dịch vụ dữ liệu. Mỗi sản phẩm được xếp trên thang rủi ro 1–7 theo biến động lịch sử.</p>
+    </div>
+    <div class="kpis">
+      <div><b>6</b><span>sản phẩm</span></div>
+      <div><b>2027–31</b><span>lộ trình ra mắt</span></div>
+      <div><b>1–7</b><span>thang rủi ro SRRI</span></div>
+    </div>
+  </div>
+
+  <div class="ladder" id="ladder"></div>
+  <div class="scale"><span>Rủi ro thấp, lợi nhuận thường thấp hơn</span><span>Rủi ro cao, lợi nhuận có thể cao hơn</span></div>
+
+  <div class="tl" id="tl"></div>
+</div>
+</section>
+
+<section class="band plane">
+<div class="wrap">
+  <h2>Tài liệu mô tả từng sản phẩm</h2>
+  <div class="grid" id="sheets"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>So sánh nhanh</h2>
+  <div class="scroll">
+  <table class="stack" id="cmp">
+    <thead><tr><th>Sản phẩm</th><th>Rủi ro</th><th>Phí</th><th>Rút vốn</th><th>Tối thiểu</th><th>Ra mắt</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:20px">
+    <p>Thang rủi ro theo dải biến động năm của chỉ số SRRI (EU/UCITS): 1 dưới 0,5%; 2 từ 0,5–2%; 3 từ 2–5%; 4 từ 5–10%; 5 từ 10–15%; 6 từ 15–25%; 7 trên 25%.</p>
+    <p>Số liệu lịch sử: dữ liệu Binance 19/7/2020–31/10/2026. Kết quả của hai quỹ chủ động là backtest, không phải thành tích thật, và chưa trừ phí quỹ. Phí, mức tối thiểu và thời điểm ra mắt là đề xuất, cần luật sư và đối tác xác nhận. Danh sách coin có ETF cần kiểm tra lại trên SEC và nhà phát hành trước khi ra mắt.</p>
+  </div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {id:'alpha',name:'Alpha Đa chiến lược',type:'Quỹ chủ động · sản phẩm chủ lực',risk:5,flag:true,
+  goal:'Lợi nhuận từ crypto với mức sụt giảm bằng khoảng một phần ba so với giữ BTC.',
+  strat:'Arbitrage 40%; Core BTC/ETH và Trend 12 coin chia 55% theo rủi ro bằng nhau; 5% tiền mặt. Core giảm khi BTC dưới đường 200 ngày.',
+  fee:'1,5% / 20% (Founders 1,25% / 15%), hurdle 5%, high-water mark',feeS:'1,5% / 20%',liq:'Hằng quý, báo trước 30 ngày, khóa 12 tháng',liqS:'Quý',min:'100.000 USD (đề xuất)',minS:'100k USD',
+  who:'Nhà đầu tư chuyên nghiệp, family office',form:'Cayman hoặc Singapore VCC',year:2028,
+  stats:[['19,6%','lãi/năm backtest'],['−21,6%','sụt giảm lớn nhất'],['1,32','Sharpe']],
+  warn:'Ngoài mẫu 2024–10/2026: 11,1%/năm, sụt giảm −13,4%.'},
+ {id:'mn',name:'Thu nhập Trung lập',type:'Quỹ chủ động · arbitrage funding',risk:2,
+  goal:'Thu nhập đều đặn, gần như không phụ thuộc giá crypto tăng hay giảm.',
+  strat:'Mua spot và bán khống hợp đồng vĩnh cửu BTC/ETH cùng giá trị để thu phí funding; mở rộng SOL, XRP và 3 sàn. Tiền nhàn rỗi vào stablecoin có lãi.',
+  fee:'1% / 15% trên phần vượt lãi trái phiếu Mỹ ngắn hạn',feeS:'1% / 15%',liq:'Hằng tháng',liqS:'Tháng',min:'100.000 USD (đề xuất)',minS:'100k USD',
+  who:'Nhà đầu tư thận trọng, doanh nghiệp có tiền nhàn rỗi',form:'Cayman hoặc Singapore VCC',year:2029,
+  stats:[['5,5%','lãi/năm backtest'],['−0,2%','sụt giảm lớn nhất'],['0,6%','biến động năm']],
+  warn:'Lợi nhuận đã giảm còn 0,5–6%/năm giai đoạn 2023–2026. Rủi ro sàn sập và thanh lý không hiện trong dữ liệu ngày.'},
+ {id:'btc',name:'Bitcoin Trust',type:'Sản phẩm thụ động',risk:7,
+  goal:'Sở hữu Bitcoin qua một sản phẩm có tổ chức lưu ký, không cần tự giữ ví.',
+  strat:'Nắm giữ 100% BTC, toàn bộ trong ví lạnh tại tổ chức lưu ký đủ chuẩn. Không giao dịch, không cho vay.',
+  fee:'1,0%/năm, giảm dần về 0,75%',feeS:'1,0%',liq:'Theo sàn niêm yết ETP',liqS:'Ngày',min:'Theo lô giao dịch trên sàn',minS:'Thấp',
+  who:'Nhà đầu tư cá nhân và tổ chức',form:'ETP niêm yết ở châu Âu; Việt Nam khi luật cho phép',year:2029,
+  stats:[['40,4%','lãi/năm của BTC'],['−76,6%','sụt giảm lớn nhất'],['56,9%','biến động năm']],
+  warn:'Phí ETF Bitcoin tại Mỹ khoảng 0,25%: cạnh tranh bằng sự tiện lợi cho nhà đầu tư Việt.'},
+ {id:'eth',name:'Ethereum Trust',type:'Sản phẩm thụ động',risk:7,
+  goal:'Sở hữu Ethereum qua sản phẩm có lưu ký, báo cáo minh bạch.',
+  strat:'Nắm giữ 100% ETH trong ví lạnh. Cân nhắc staking khi pháp lý và tổ chức lưu ký cho phép.',
+  fee:'1,0%/năm, giảm dần về 0,75%',feeS:'1,0%',liq:'Theo sàn niêm yết ETP',liqS:'Ngày',min:'Theo lô giao dịch trên sàn',minS:'Thấp',
+  who:'Nhà đầu tư cá nhân và tổ chức',form:'ETP niêm yết ở châu Âu',year:2030,
+  stats:[['43,2%','lãi/năm của ETH'],['−79,3%','sụt giảm lớn nhất'],['77,2%','biến động năm']],
+  warn:'ETH biến động mạnh hơn BTC; từ 12/2025 đến 12/2026 đã giảm khoảng 41%.'},
+ {id:'idx',name:'Rổ Coin có ETF',type:'Sản phẩm thụ động · chỉ số',risk:7,
+  goal:'Sở hữu cả nhóm coin đã được các quỹ ETF lớn chọn, trong một sản phẩm.',
+  strat:'BTC, ETH, SOL, XRP, LTC, HBAR, DOGE, LINK theo vốn hóa; BTC tối đa 50%, coin khác tối đa 15%. Coin vào rổ khi có ETF giao ngay, rời rổ khi tổng tài sản ETF dưới 100 triệu USD. Cân bằng lại mỗi quý.',
+  fee:'0,75%/năm',feeS:'0,75%',liq:'Theo sàn niêm yết ETP',liqS:'Ngày',min:'Theo lô giao dịch trên sàn',minS:'Thấp',
+  who:'Nhà đầu tư muốn đa dạng hóa',form:'ETP niêm yết ở châu Âu',year:2031,
+  stats:[['Mới','chưa đủ lịch sử'],['8','coin hiện đạt chuẩn'],['Quý','cân bằng lại']],
+  warn:'Phần lớn ETF altcoin mới ra đời từ cuối 2025 nên không thể backtest trung thực quy tắc chọn coin.'},
+ {id:'data',name:'Dữ liệu và Nghiên cứu',type:'Dịch vụ công nghệ · không phải quỹ',risk:0,
+  goal:'Xây thương hiệu và doanh thu không phụ thuộc thị trường.',
+  strat:'Báo cáo thị trường tiếng Việt hằng tháng (miễn phí); gói Pro: bảng trạng thái thị trường (đường 200 ngày, funding, dòng tiền ETF); gói Doanh nghiệp: API dữ liệu, cho thuê bot.',
+  fee:'Miễn phí / Pro 29–49 USD/tháng (đề xuất) / Doanh nghiệp theo hợp đồng',feeS:'Thuê bao',liq:'Không áp dụng',liqS:'–',min:'Không',minS:'–',
+  who:'Nhà đầu tư cá nhân, quỹ, công ty fintech',form:'Công ty công nghệ tại Việt Nam',year:2027,
+  stats:[['2027','báo cáo đầu tiên'],['2028','gói Pro'],['13%','doanh thu năm 10']],
+  warn:'Cung cấp dữ liệu và nghiên cứu chung, không tư vấn đầu tư cá nhân, để tránh yêu cầu giấy phép tư vấn.'}
+];
+const bands=['dưới 0,5%','0,5–2%','2–5%','5–10%','10–15%','15–25%','trên 25%'];
+const sh={alpha:'Đa chiến lược',mn:'Trung lập',btc:'Bitcoin',eth:'Ethereum',idx:'Rổ coin ETF'};
+document.getElementById('ladder').innerHTML=bands.map((b,i)=>{
+  const items=P.filter(p=>p.risk===i+1);
+  return `<div class="step"><span class="n">${i+1}</span><span class="band-l">biến động ${esc(b)}</span><div class="bar" style="opacity:${.08+i*.13}"></div>${items.map(p=>`<div class="chip${p.flag?' flag':''}"><b>${esc(p.name)}</b><span>${p.id==='idx'?'chưa có lịch sử':esc(p.stats[0][0])+' · '+esc(p.stats[1][0])}</span></div>`).join('')}</div>`;
+}).join('');
+const years=[2027,2028,2029,2030,2031];
+document.getElementById('tl').innerHTML=years.map(y=>`<div><b>${y}</b><p>${P.filter(p=>p.year===y).map(p=>esc(p.name)).join(', ')||'–'}${y===2031?'. Sản phẩm tại Việt Nam khi luật cho phép':''}</p></div>`).join('');
+const riskBox=r=>r?`<div class="risk" aria-label="Rủi ro ${r}/7">${[1,2,3,4,5,6,7].map(k=>`<i class="${k===r?'on':''}">${k}</i>`).join('')}</div>`:'<span class="type">Không xếp hạng</span>';
+document.getElementById('sheets').innerHTML=P.map(p=>`<article class="sheet${p.flag?' flag':''}">
+ <div class="top"><div><h3>${esc(p.name)}</h3><span class="type">${esc(p.type)}</span></div>${riskBox(p.risk)}</div>
+ <p class="goal">${esc(p.goal)}</p>
+ <div class="stats">${p.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+ <dl><dt>Chiến lược</dt><dd>${esc(p.strat)}</dd><dt>Phí</dt><dd>${esc(p.fee)}</dd><dt>Rút vốn</dt><dd>${esc(p.liq)}</dd><dt>Tối thiểu</dt><dd>${esc(p.min)}</dd><dt>Dành cho</dt><dd>${esc(p.who)}</dd><dt>Pháp nhân</dt><dd>${esc(p.form)}</dd><dt>Ra mắt</dt><dd>${p.year}</dd></dl>
+ <p class="warn">${esc(p.warn)}</p>
+</article>`).join('');
+document.querySelector('#cmp tbody').innerHTML=P.map(p=>`<tr><td data-l="Sản phẩm"><b>${esc(p.name)}</b></td><td data-l="Rủi ro" class="num">${p.risk?p.risk+'/7':'–'}</td><td data-l="Phí" class="num">${esc(p.feeS)}</td><td data-l="Rút vốn">${esc(p.liqS)}</td><td data-l="Tối thiểu" class="num">${esc(p.minS)}</td><td data-l="Ra mắt" class="num">${p.year}</td></tr>`).join('');
+}
+</script>
