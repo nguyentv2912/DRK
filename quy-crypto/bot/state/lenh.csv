@@ -1,0 +1,5 @@
+﻿ngay,tui,loai,coin,so_luong,gia,gia_tri_usdt,phi_usdt,ly_do
+2026-11-29,core,pos,BTCUSDT,0.00240332,60013.02,144.23,0.1442,Core: mua dần / tái cân bằng
+2026-11-29,core,pos,ETHUSDT,0.05805655,1656.21,96.15,0.0962,Core: mua dần / tái cân bằng
+2026-11-29,arb,spot,BTCUSDT,0.03204433,60013.02,1923.08,1.9231,Arbitrage: mở/điều chỉnh
+2026-11-29,arb,spot,ETHUSDT,1.16113109,1656.21,1923.08,1.9231,Arbitrage: mở/điều chỉnh

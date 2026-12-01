@@ -1,0 +1,49 @@
+{
+  "_ghi_chu": "Cấu hình bot chạy thử (paper trading). Chỉ mô phỏng, không đặt lệnh thật. Sửa các con số rồi chạy lại.",
+  "von_ban_dau_vnd": 500000000,
+  "ty_gia_usdt_vnd": 26000,
+  "_ty_gia": "Tỷ giá giả định để đổi VND sang USDT. Anh sửa theo tỷ giá thực tế.",
+
+  "phan_bo": {
+    "arbitrage": 0.40,
+    "du_phong": 0.05,
+    "core_va_trend": 0.55,
+    "core_toi_da_khi_btc_tren_sma200": 0.35,
+    "core_toi_da_khi_btc_duoi_sma200": 0.15,
+    "_cach_chia": "Core và Trend chia 55% sao cho rủi ro hai bên bằng nhau (nghịch đảo biến động 90 ngày), Core không vượt mức tối đa theo đường 200 ngày."
+  },
+
+  "core": {
+    "ty_trong": {"BTCUSDT": 0.6, "ETHUSDT": 0.4},
+    "mua_dan_so_thang": 12,
+    "mua_gap_doi_khi_btc_duoi": 52500,
+    "_mua_dan": "Quyết định hội đồng số 2: mỗi tháng giải ngân 1/12 phần Core; tháng nào BTC dưới 52.500 USD (giá vốn trung bình toàn mạng) thì giải ngân 2 phần."
+  },
+
+  "trend": {
+    "sma_nhanh": 20,
+    "sma_cham": 50,
+    "so_coin": 12,
+    "muc_tieu_bien_dong": 0.40,
+    "ty_trong_toi_da_moi_coin": 0.25
+  },
+
+  "arbitrage": {
+    "coin": ["BTCUSDT", "ETHUSDT"],
+    "nguong_funding_trung_binh_7_ngay": 0.0,
+    "don_bay": 1.0
+  },
+
+  "phi": {"spot": 0.001, "perp": 0.0005},
+  "nguong_giao_dich": {"lech_toi_thieu_trong_danh_muc": 0.015, "lech_toi_thieu_arbitrage": 0.10, "lenh_nho_nhat_usdt": 10},
+
+  "rui_ro": {
+    "sut_giam_giam_mot_nua": 0.10,
+    "sut_giam_dung_giao_dich": 0.20
+  },
+
+  "ung_vien_coin": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "AVAXUSDT",
+                    "LINKUSDT", "LTCUSDT", "DOTUSDT", "TRXUSDT", "BCHUSDT", "ETCUSDT", "XLMUSDT", "ATOMUSDT",
+                    "FILUSDT", "UNIUSDT", "AAVEUSDT", "NEARUSDT", "SHIBUSDT", "OPUSDT", "ARBUSDT", "SUIUSDT",
+                    "APTUSDT", "PEPEUSDT", "HBARUSDT", "ICPUSDT", "ALGOUSDT", "VETUSDT", "TONUSDT", "ZECUSDT"]
+}

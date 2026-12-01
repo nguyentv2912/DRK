@@ -1,0 +1,100 @@
+{
+ "bat_dau": "2026-11-29",
+ "ngay_cuoi": "2026-11-29",
+ "von_usdt": 19230.76923076923,
+ "tui": {
+  "core": {
+   "cash": 2643.9903846153843,
+   "pos": {
+    "BTCUSDT": 0.0024033246324009225,
+    "ETHUSDT": 0.05805655451533691
+   }
+  },
+  "trend": {
+   "cash": 7692.307692307692,
+   "pos": {}
+  },
+  "arb": {
+   "cash": 3840.3854741333853,
+   "spot": {
+    "BTCUSDT": 0.032044328432012305,
+    "ETHUSDT": 1.1611310903067382
+   },
+   "short": {
+    "BTCUSDT": 0.032044328432012305,
+    "ETHUSDT": 1.1611310903067382
+   },
+   "perp_px": {
+    "BTCUSDT": 59983.7,
+    "ETHUSDT": 1655.54
+   }
+  },
+  "du_phong": {
+   "cash": 961.538461538461
+  }
+ },
+ "core_dot_mua": 1,
+ "thang_cuoi": "2026-11",
+ "regime_cuoi": false,
+ "dinh_nav": 19230.76923076923,
+ "dung_giao_dich": false,
+ "nav": [
+  {
+   "ngay": "2026-11-29",
+   "nav_usdt": 19224.76,
+   "tui_core": 2884.37,
+   "tui_trend": 7692.31,
+   "tui_arb": 7686.54,
+   "tui_du_phong": 961.54,
+   "btc": 60013.02,
+   "btc_tren_sma200": false,
+   "sut_giam": -0.0003
+  }
+ ],
+ "lenh": [
+  {
+   "ngay": "2026-11-29",
+   "tui": "core",
+   "loai": "pos",
+   "coin": "BTCUSDT",
+   "so_luong": 0.00240332,
+   "gia": 60013.02,
+   "gia_tri_usdt": 144.23,
+   "phi_usdt": 0.1442,
+   "ly_do": "Core: mua dần / tái cân bằng"
+  },
+  {
+   "ngay": "2026-11-29",
+   "tui": "core",
+   "loai": "pos",
+   "coin": "ETHUSDT",
+   "so_luong": 0.05805655,
+   "gia": 1656.21,
+   "gia_tri_usdt": 96.15,
+   "phi_usdt": 0.0962,
+   "ly_do": "Core: mua dần / tái cân bằng"
+  },
+  {
+   "ngay": "2026-11-29",
+   "tui": "arb",
+   "loai": "spot",
+   "coin": "BTCUSDT",
+   "so_luong": 0.03204433,
+   "gia": 60013.02,
+   "gia_tri_usdt": 1923.08,
+   "phi_usdt": 1.9231,
+   "ly_do": "Arbitrage: mở/điều chỉnh"
+  },
+  {
+   "ngay": "2026-11-29",
+   "tui": "arb",
+   "loai": "spot",
+   "coin": "ETHUSDT",
+   "so_luong": 1.16113109,
+   "gia": 1656.21,
+   "gia_tri_usdt": 1923.08,
+   "phi_usdt": 1.9231,
+   "ly_do": "Arbitrage: mở/điều chỉnh"
+  }
+ ]
+}

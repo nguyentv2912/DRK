@@ -43,6 +43,7 @@ def trend_following(
     fee: float = 0.001,
     allow_short: bool = False,
     eligible: pd.DataFrame | None = None,
+    lag: int = 1,
 ) -> tuple[pd.Series, pd.DataFrame]:
     """Theo xu hướng trên nhiều coin, khối lượng theo mục tiêu biến động.
 
@@ -51,6 +52,8 @@ def trend_following(
       giới hạn ở `max_weight`, tổng đòn bẩy không quá 1.
     - Phí `fee` tính trên giá trị giao dịch mỗi ngày (taker 0,1% gồm trượt giá).
     - `eligible`: bảng True/False (ngày x coin) các coin được phép giao dịch, đã chọn bằng dữ liệu quá khứ.
+    - `lag`: 1 cho backtest (quyết định hôm qua, nắm giữ hôm nay). Bot dùng 0 để lấy trọng số mục tiêu tính
+      từ giá đóng cửa hôm nay; khi đó chuỗi lợi nhuận trả về không dùng được để đánh giá.
     """
     rets = prices.pct_change(fill_method=None)
     sma_f = prices.rolling(fast).mean()
@@ -69,7 +72,7 @@ def trend_following(
     raw_w = (target_vol / vol).div(n_live, axis=0).clip(upper=max_weight) * sig
     gross = raw_w.abs().sum(axis=1)
     w = raw_w.div(gross.clip(lower=1.0), axis=0).fillna(0.0)
-    w = w.shift(1).fillna(0.0)  # quyết định hôm qua, nắm giữ hôm nay
+    w = w.shift(lag).fillna(0.0)  # lag=1: quyết định hôm qua, nắm giữ hôm nay
     turnover = w.diff().abs().sum(axis=1).fillna(w.abs().sum(axis=1))
     port = (w * rets.fillna(0.0)).sum(axis=1) - turnover * fee
     return port.rename("trend"), w

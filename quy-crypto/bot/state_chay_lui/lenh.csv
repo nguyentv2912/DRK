@@ -1,0 +1,174 @@
+﻿ngay,tui,loai,coin,so_luong,gia,gia_tri_usdt,phi_usdt,ly_do
+2026-06-01,core,pos,BTCUSDT,0.00201979,71408.9,144.23,0.1442,Core: mua dần / tái cân bằng
+2026-06-01,core,pos,ETHUSDT,0.04791569,2006.73,96.15,0.0962,Core: mua dần / tái cân bằng
+2026-06-01,trend,pos,TONUSDT,73.67052207,2.094,154.27,0.1543,Trend: có xu hướng tăng
+2026-06-01,trend,pos,XLMUSDT,692.22720222,0.2431,168.28,0.1683,Trend: có xu hướng tăng
+2026-06-01,trend,pos,ZECUSDT,0.32138648,544.59,175.02,0.175,Trend: có xu hướng tăng
+2026-06-01,trend,pos,NEARUSDT,74.89367939,2.638,197.57,0.1976,Trend: có xu hướng tăng
+2026-06-01,trend,pos,BNBUSDT,0.76234146,693.1,528.38,0.5284,Trend: có xu hướng tăng
+2026-06-01,trend,pos,TRXUSDT,2859.37366965,0.3436,982.48,0.9825,Trend: có xu hướng tăng
+2026-06-01,arb,spot,BTCUSDT,0.02693049,71408.9,1923.08,1.9231,Arbitrage: mở/điều chỉnh
+2026-06-01,arb,spot,ETHUSDT,0.95831374,2006.73,1923.08,1.9231,Arbitrage: mở/điều chỉnh
+2026-06-02,trend,pos,TRXUSDT,-2859.37366965,0.3327,-951.31,0.9513,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-03,trend,pos,BNBUSDT,-0.76234146,620.63,-473.13,0.4731,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-03,arb,spot,BTCUSDT,0.00303481,64142.75,194.66,0.1947,Arbitrage: mở/điều chỉnh
+2026-06-04,trend,pos,ZECUSDT,-0.32138648,459.44,-147.66,0.1477,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-04,trend,pos,TONUSDT,-73.67052207,1.66,-122.29,0.1223,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-04,arb,spot,ETHUSDT,0.12720281,1770.77,225.25,0.2252,Arbitrage: mở/điều chỉnh
+2026-06-05,arb,spot,ETHUSDT,0.12841435,1583.4,203.33,0.2033,Arbitrage: mở/điều chỉnh
+2026-06-09,arb,spot,ETHUSDT,-1.2139309,1639.52,-1990.26,1.9903,"Arbitrage: đóng, funding âm"
+2026-06-15,arb,spot,BTCUSDT,-0.0299653,66328.74,-1987.56,1.9876,"Arbitrage: đóng, funding âm"
+2026-06-17,arb,spot,ETHUSDT,1.09694687,1750.6,1920.32,1.9203,Arbitrage: mở/điều chỉnh
+2026-06-20,arb,spot,BTCUSDT,0.02985615,64298.01,1919.69,1.9197,Arbitrage: mở/điều chỉnh
+2026-06-23,trend,pos,NEARUSDT,-74.89367939,1.982,-148.44,0.1484,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-24,trend,pos,XLMUSDT,-692.22720222,0.1855,-128.41,0.1284,Trend: hết xu hướng / giảm tỷ trọng
+2026-06-25,arb,spot,ETHUSDT,0.12707516,1567.84,199.23,0.1992,Arbitrage: mở/điều chỉnh
+2026-06-29,arb,spot,ETHUSDT,-1.22402204,1613.07,-1974.43,1.9744,"Arbitrage: đóng, funding âm"
+2026-06-30,trend,pos,XLMUSDT,1491.61709368,0.1892,282.21,0.2822,Trend: có xu hướng tăng
+2026-06-30,arb,spot,ETHUSDT,1.22046946,1572.01,1918.59,1.9186,Arbitrage: mở/điều chỉnh
+2026-07-01,core,pos,BTCUSDT,0.00271375,60024.0,162.89,0.1629,Core: mua dần / tái cân bằng
+2026-07-01,core,pos,ETHUSDT,0.06976551,1609.58,112.29,0.1123,Core: mua dần / tái cân bằng
+2026-07-03,arb,spot,ETHUSDT,-0.14292774,1758.21,-251.3,0.2513,Arbitrage: mở/điều chỉnh
+2026-07-07,trend,pos,XLMUSDT,-1491.61709368,0.1888,-281.62,0.2816,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-09,trend,pos,SOLUSDT,5.63615959,78.04,439.85,0.4398,Trend: có xu hướng tăng
+2026-07-16,trend,pos,ZECUSDT,0.47891399,523.72,250.82,0.2508,Trend: có xu hướng tăng
+2026-07-17,trend,pos,ETHUSDT,0.28763653,1841.93,529.81,0.5298,Trend: có xu hướng tăng
+2026-07-19,trend,pos,TRXUSDT,4120.88168138,0.327,1347.53,1.3475,Trend: có xu hướng tăng
+2026-07-20,trend,pos,ADAUSDT,2023.84604121,0.1698,343.65,0.3436,Trend: có xu hướng tăng
+2026-07-20,trend,pos,SUIUSDT,715.44444556,0.7648,547.17,0.5472,Trend: có xu hướng tăng
+2026-07-20,trend,pos,BTCUSDT,0.01199191,65255.51,782.54,0.7825,Trend: có xu hướng tăng
+2026-07-23,trend,pos,TRXUSDT,462.94736635,0.3289,152.26,0.1523,Trend: có xu hướng tăng
+2026-07-24,trend,pos,SUIUSDT,-715.44444556,0.711,-508.68,0.5087,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-24,trend,pos,ADAUSDT,-2023.84604121,0.164,-331.91,0.3319,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-25,trend,pos,ADAUSDT,2142.83917232,0.1648,353.14,0.3531,Trend: có xu hướng tăng
+2026-07-26,trend,pos,SOLUSDT,1.7058364,76.76,130.94,0.1309,Trend: có xu hướng tăng
+2026-07-26,arb,spot,ETHUSDT,-0.10671118,1954.72,-208.59,0.2086,Arbitrage: mở/điều chỉnh
+2026-07-27,trend,pos,ADAUSDT,-2142.83917232,0.1556,-333.43,0.3334,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-28,trend,pos,TRXUSDT,-4583.82904773,0.3248,-1488.83,1.4888,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-28,trend,pos,SOLUSDT,-7.34199599,73.83,-542.06,0.5421,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-28,trend,pos,ZECUSDT,-0.47891399,465.75,-223.05,0.2231,Trend: hết xu hướng / giảm tỷ trọng
+2026-07-29,trend,pos,TRXUSDT,4308.37247387,0.3258,1403.67,1.4037,Trend: có xu hướng tăng
+2026-07-30,trend,pos,ADAUSDT,1934.63172138,0.1697,328.31,0.3283,Trend: có xu hướng tăng
+2026-07-31,trend,pos,BTCUSDT,-0.01199191,62887.88,-754.15,0.7541,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-01,core,pos,BTCUSDT,0.00200989,62823.64,126.27,0.1263,Core: mua dần / tái cân bằng
+2026-08-01,core,pos,ETHUSDT,0.03540312,1844.94,65.32,0.0653,Core: mua dần / tái cân bằng
+2026-08-01,trend,pos,PEPEUSDT,124439612.27594192,3e-06,344.7,0.3447,Trend: có xu hướng tăng
+2026-08-02,trend,pos,TRXUSDT,652.5456409,0.3268,213.25,0.2133,Trend: có xu hướng tăng
+2026-08-02,trend,pos,ZECUSDT,0.59624624,489.82,292.05,0.2921,Trend: có xu hướng tăng
+2026-08-02,trend,pos,BTCUSDT,0.01350178,63570.0,858.31,0.8583,Trend: có xu hướng tăng
+2026-08-04,trend,pos,BNBUSDT,1.78078726,593.18,1056.33,1.0563,Trend: có xu hướng tăng
+2026-08-07,trend,pos,TRXUSDT,379.7818993,0.3275,124.38,0.1244,Trend: có xu hướng tăng
+2026-08-09,trend,pos,PEPEUSDT,44017215.21508414,3e-06,126.77,0.1268,Trend: có xu hướng tăng
+2026-08-11,trend,pos,ZECUSDT,-0.59624624,481.49,-287.09,0.2871,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-12,trend,pos,PEPEUSDT,-168456827.49102604,3e-06,-451.46,0.4515,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-12,trend,pos,ZECUSDT,0.66269514,490.2,324.85,0.3249,Trend: có xu hướng tăng
+2026-08-13,trend,pos,ETHUSDT,0.12641019,1886.15,238.43,0.2384,Trend: có xu hướng tăng
+2026-08-13,trend,pos,BTCUSDT,0.00438148,63490.86,278.18,0.2782,Trend: có xu hướng tăng
+2026-08-14,trend,pos,BTCUSDT,-0.01788326,63043.56,-1127.42,1.1274,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-14,trend,pos,TRXUSDT,346.98302626,0.3327,115.44,0.1154,Trend: có xu hướng tăng
+2026-08-15,trend,pos,ZECUSDT,0.31049767,487.96,151.51,0.1515,Trend: có xu hướng tăng
+2026-08-16,trend,pos,ZECUSDT,-0.97319282,486.4,-473.36,0.4734,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-17,trend,pos,BTCUSDT,0.01681877,64532.1,1085.35,1.0854,Trend: có xu hướng tăng
+2026-08-19,core,pos,BTCUSDT,-0.00165262,69334.79,-114.58,0.1146,Core: mua dần / tái cân bằng
+2026-08-19,core,pos,ETHUSDT,-0.04863044,2252.8,-109.55,0.1096,Core: mua dần / tái cân bằng
+2026-08-19,trend,pos,ETHUSDT,-0.234283,2252.8,-527.79,0.5278,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-19,trend,pos,BTCUSDT,-0.0051361,69334.79,-356.11,0.3561,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-19,trend,pos,TRXUSDT,474.96483078,0.3344,158.83,0.1588,Trend: có xu hướng tăng
+2026-08-19,trend,pos,ZECUSDT,0.73245677,565.17,413.96,0.414,Trend: có xu hướng tăng
+2026-08-19,trend,pos,PEPEUSDT,146674001.36826363,3e-06,420.95,0.421,Trend: có xu hướng tăng
+2026-08-19,arb,spot,ETHUSDT,-0.11562855,2252.8,-260.49,0.2605,Arbitrage: mở/điều chỉnh
+2026-08-20,trend,pos,BNBUSDT,-0.3297286,654.8,-215.91,0.2159,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-20,arb,spot,BTCUSDT,-0.00347043,73025.15,-253.43,0.2534,Arbitrage: mở/điều chỉnh
+2026-08-21,trend,pos,PEPEUSDT,-88449034.2649965,4e-06,-364.41,0.3644,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-21,trend,pos,ZECUSDT,-0.39193732,734.27,-287.79,0.2878,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-21,trend,pos,BTCUSDT,-0.00318981,78338.03,-249.88,0.2499,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-21,trend,pos,SOLUSDT,5.88127578,93.72,551.19,0.5512,Trend: có xu hướng tăng
+2026-08-21,arb,spot,ETHUSDT,-0.08941892,2516.3,-225.0,0.225,Arbitrage: mở/điều chỉnh
+2026-08-22,trend,pos,DOGEUSDT,5035.06880701,0.09188,462.62,0.4626,Trend: có xu hướng tăng
+2026-08-23,trend,pos,XRPUSDT,233.30270786,1.5204,354.71,0.3547,Trend: có xu hướng tăng
+2026-08-24,core,pos,BTCUSDT,-0.00048396,78992.75,-38.23,0.0382,Core: mua dần / tái cân bằng
+2026-08-25,trend,pos,TRXUSDT,-791.35709186,0.3363,-266.13,0.2661,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-25,trend,pos,BNBUSDT,-0.19117951,694.41,-132.76,0.1328,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-26,trend,pos,TRXUSDT,882.23205708,0.336,296.43,0.2964,Trend: có xu hướng tăng
+2026-08-30,trend,pos,TRXUSDT,-455.92481075,0.3361,-153.24,0.1532,Trend: hết xu hướng / giảm tỷ trọng
+2026-08-31,trend,pos,NEARUSDT,202.06820479,1.922,388.38,0.3884,Trend: có xu hướng tăng
+2026-09-01,core,pos,BTCUSDT,0.00326742,77439.0,253.03,0.253,Core: mua dần / tái cân bằng
+2026-09-01,core,pos,ETHUSDT,0.06362784,2418.57,153.89,0.1539,Core: mua dần / tái cân bằng
+2026-09-01,trend,pos,TRXUSDT,-5797.59802556,0.3223,-1868.57,1.8686,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-01,trend,pos,NEARUSDT,-202.06820479,1.887,-381.3,0.3813,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-01,trend,pos,SOLUSDT,-1.72329572,100.0,-172.33,0.1723,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-01,trend,pos,SUIUSDT,457.58573824,0.7218,330.29,0.3303,Trend: có xu hướng tăng
+2026-09-01,trend,pos,LINKUSDT,33.53700595,11.234,376.75,0.3768,Trend: có xu hướng tăng
+2026-09-03,trend,pos,BNBUSDT,-0.237124,725.22,-171.97,0.172,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-04,trend,pos,ZECUSDT,-0.1460416,1022.94,-149.39,0.1494,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-05,trend,pos,BNBUSDT,-0.16395549,766.53,-125.68,0.1257,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-05,trend,pos,TRXUSDT,4066.39360891,0.3338,1357.36,1.3574,Trend: có xu hướng tăng
+2026-09-11,trend,pos,SUIUSDT,-457.58573824,0.7257,-332.07,0.3321,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-15,trend,pos,TRXUSDT,-4066.39360891,0.3329,-1353.7,1.3537,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-15,trend,pos,ADAUSDT,-1934.63172138,0.1954,-378.03,0.378,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-15,trend,pos,BTCUSDT,-0.0016141,75644.48,-122.1,0.1221,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-16,trend,pos,TRXUSDT,3781.3274422,0.3356,1269.01,1.269,Trend: có xu hướng tăng
+2026-09-17,trend,pos,ZECUSDT,-0.0913887,1466.84,-134.05,0.1341,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-17,trend,pos,SUIUSDT,396.23153613,0.7413,293.73,0.2937,Trend: có xu hướng tăng
+2026-09-17,trend,pos,ADAUSDT,1481.32676618,0.2026,300.12,0.3001,Trend: có xu hướng tăng
+2026-09-20,trend,pos,PEPEUSDT,32500325.80607518,4e-06,130.0,0.13,Trend: có xu hướng tăng
+2026-09-20,trend,pos,ETHUSDT,0.05202473,2645.21,137.62,0.1376,Trend: có xu hướng tăng
+2026-09-20,trend,pos,BTCUSDT,0.00241213,81178.0,195.81,0.1958,Trend: có xu hướng tăng
+2026-09-21,trend,pos,PEPEUSDT,-30424460.06543574,5e-06,-145.12,0.1451,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-21,trend,pos,DOGEUSDT,-1353.21149343,0.09986,-135.13,0.1351,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-21,trend,pos,TRXUSDT,432.60629584,0.3447,149.12,0.1491,Trend: có xu hướng tăng
+2026-09-21,arb,spot,BTCUSDT,-0.00355986,86620.0,-308.36,0.3084,Arbitrage: mở/điều chỉnh
+2026-09-23,trend,pos,BTCUSDT,-0.00153714,84397.6,-129.73,0.1297,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-24,trend,pos,TRXUSDT,403.50352286,0.3403,137.31,0.1373,Trend: có xu hướng tăng
+2026-09-25,trend,pos,SUIUSDT,-174.08727552,1.1949,-208.02,0.208,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-26,trend,pos,TRXUSDT,-4617.4372609,0.3343,-1543.61,1.5436,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-28,trend,pos,LINKUSDT,-10.71627556,15.452,-165.59,0.1656,Trend: hết xu hướng / giảm tỷ trọng
+2026-09-30,trend,pos,TRXUSDT,4800.34138379,0.3374,1619.64,1.6196,Trend: có xu hướng tăng
+2026-10-01,core,pos,BTCUSDT,0.00441739,84880.05,374.95,0.3749,Core: mua dần / tái cân bằng
+2026-10-01,core,pos,ETHUSDT,0.08891637,2706.42,240.65,0.2406,Core: mua dần / tái cân bằng
+2026-10-01,trend,pos,TRXUSDT,-4800.34138379,0.3348,-1607.15,1.6072,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-01,trend,pos,ADAUSDT,-1481.32676618,0.2464,-365.0,0.365,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-01,trend,pos,PEPEUSDT,-60300832.84390657,4e-06,-267.13,0.2671,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-01,trend,pos,SOLUSDT,-0.92746927,118.41,-109.82,0.1098,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-01,trend,pos,NEARUSDT,33.65014848,4.809,161.82,0.1618,Trend: có xu hướng tăng
+2026-10-01,trend,pos,UNIUSDT,20.97808687,8.983,188.45,0.1884,Trend: có xu hướng tăng
+2026-10-01,trend,pos,AVAXUSDT,19.76058537,10.99,217.17,0.2172,Trend: có xu hướng tăng
+2026-10-02,trend,pos,PEPEUSDT,-1e-08,4e-06,-0.0,0.0,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-07,trend,pos,XRPUSDT,-233.30270786,1.4215,-331.64,0.3316,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-08,trend,pos,BNBUSDT,-0.85879967,736.08,-632.15,0.6321,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-08,trend,pos,ETHUSDT,-0.23178845,2474.8,-573.63,0.5736,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-08,trend,pos,DOGEUSDT,-3681.85731357,0.08404,-309.42,0.3094,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-08,arb,spot,BTCUSDT,0.00260905,81754.45,213.3,0.2133,Arbitrage: mở/điều chỉnh
+2026-10-09,trend,pos,BNBUSDT,0.9043368,742.32,671.31,0.6713,Trend: có xu hướng tăng
+2026-10-12,trend,pos,BNBUSDT,-0.9043368,732.91,-662.8,0.6628,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-12,trend,pos,SOLUSDT,-3.2305108,105.76,-341.66,0.3417,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-12,trend,pos,UNIUSDT,-20.97808687,6.973,-146.28,0.1463,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-12,trend,pos,ZECUSDT,-0.10308916,1167.15,-120.32,0.1203,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-12,arb,spot,ETHUSDT,-0.76578306,2447.17,-1874.0,1.874,"Arbitrage: đóng, funding âm"
+2026-10-13,trend,pos,UNIUSDT,23.9092958,7.541,180.3,0.1803,Trend: có xu hướng tăng
+2026-10-13,arb,spot,ETHUSDT,0.83222339,2497.95,2078.85,2.0789,Arbitrage: mở/điều chỉnh
+2026-10-14,trend,pos,LINKUSDT,-22.82073039,12.435,-283.78,0.2838,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-14,trend,pos,UNIUSDT,-23.9092958,7.193,-171.98,0.172,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-20,trend,pos,AVAXUSDT,11.81283934,9.755,115.23,0.1152,Trend: có xu hướng tăng
+2026-10-21,trend,pos,BTCUSDT,0.00406724,84093.42,342.03,0.342,Trend: có xu hướng tăng
+2026-10-22,core,pos,ETHUSDT,0.02542814,2389.14,60.75,0.0608,Core: mua dần / tái cân bằng
+2026-10-22,trend,pos,BTCUSDT,-0.01182097,81416.09,-962.42,0.9624,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-22,trend,pos,AVAXUSDT,-31.57342471,9.128,-288.2,0.2882,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-22,trend,pos,SUIUSDT,-222.14426062,0.9724,-216.01,0.216,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-29,trend,pos,NEARUSDT,-33.65014848,4.059,-136.59,0.1366,Trend: hết xu hướng / giảm tỷ trọng
+2026-10-30,arb,spot,ETHUSDT,0.09448754,2245.54,212.18,0.2122,Arbitrage: mở/điều chỉnh
+2026-11-01,core,pos,BTCUSDT,0.00371538,78354.0,291.11,0.2911,Core: mua dần / tái cân bằng
+2026-11-01,core,pos,ETHUSDT,0.08505947,2275.31,193.54,0.1935,Core: mua dần / tái cân bằng
+2026-11-01,trend,pos,PEPEUSDT,49910408.71098965,5e-06,243.56,0.2436,Trend: có xu hướng tăng
+2026-11-04,arb,spot,ETHUSDT,-0.09581819,2424.61,-232.32,0.2323,Arbitrage: mở/điều chỉnh
+2026-11-08,arb,spot,ETHUSDT,0.11632758,2127.46,247.48,0.2475,Arbitrage: mở/điều chỉnh
+2026-11-12,core,pos,BTCUSDT,-0.00346029,71460.0,-247.27,0.2473,Core: mua dần / tái cân bằng
+2026-11-12,core,pos,ETHUSDT,-0.07154307,2019.74,-144.5,0.1445,Core: mua dần / tái cân bằng
+2026-11-13,trend,pos,PEPEUSDT,-49910408.71098965,4e-06,-220.1,0.2201,Trend: hết xu hướng / giảm tỷ trọng
+2026-11-13,arb,spot,BTCUSDT,0.00373107,68314.0,254.88,0.2549,Arbitrage: mở/điều chỉnh
+2026-11-14,arb,spot,ETHUSDT,0.17896044,1769.2,316.62,0.3166,Arbitrage: mở/điều chỉnh
+2026-11-18,core,pos,BTCUSDT,0.00082531,63068.22,52.05,0.0521,Core: mua dần / tái cân bằng
+2026-11-20,core,pos,ETHUSDT,0.03804598,1623.09,61.75,0.0618,Core: mua dần / tái cân bằng
+2026-11-20,arb,spot,BTCUSDT,0.00463708,58951.51,273.36,0.2734,Arbitrage: mở/điều chỉnh
+2026-11-27,arb,spot,ETHUSDT,-1.12618077,1662.48,-1872.25,1.8723,"Arbitrage: đóng, funding âm"
+2026-11-28,arb,spot,ETHUSDT,1.20936267,1647.4,1992.3,1.9923,Arbitrage: mở/điều chỉnh
