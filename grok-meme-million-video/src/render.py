@@ -1323,7 +1323,8 @@ def banners(c, t, depth_dx):
         y = lerp(-60, 132, kin)
         sc = lerp(1.12, 1.0, eout(seg(t, p["t_in"], p["t_in"] + BAN_IN)))
         a_card = clamp(seg(t, p["t_in"], p["t_in"] + .06))
-        a_text = clamp(seg(t, p["t_in"] + .06, p["t_in"] + .14))
+        # new text lands right as the replaced banner's text clears -> no blank slot frames, no ghost overlap
+        a_text = clamp(seg(t, p["t_in"] + .035, p["t_in"] + .085))
         dim = 0.0
         CTX["layer"] = "banner"
         if t >= p["t_end"]:
@@ -1332,7 +1333,7 @@ def banners(c, t, depth_dx):
                 k = ease(seg(t, p["t_end"], p["t_gone"]))
                 sc *= 1 - .06 * k
                 y -= 16 * k
-                a_text *= 1 - seg(t, p["t_end"], p["t_end"] + .06)
+                a_text *= 1 - seg(t, p["t_end"], p["t_end"] + .05)
                 dim = .7 * seg(t, p["t_end"], p["t_end"] + .06)
                 a_card *= 1 - seg(t, p["t_end"] + .10, p["t_gone"])
             else:  # EXITING: slide up and out
