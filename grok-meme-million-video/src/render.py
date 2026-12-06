@@ -987,6 +987,17 @@ def terminal(c, oy, t, cam):
             chosen = rr
             break
         if chosen is None:
+            # relaxed fallback: tighter padding, may cross the dashed price line, wider x sweep
+            xs_r = xs_c + [clamp(PL + 4 + k * (PR - PL - pw - 8) / 12, PL + 4, PR - pw - 4) for k in range(13)]
+            for py_, pxx in [(a_, b_) for b_ in xs_r for a_ in cand] + side:
+                rr = (pxx, py_, pxx + pw, py_ + ph)
+                if rr[1] < PT - 36 or rr[3] > PB + 8:
+                    continue
+                if any(not (rr[2] + 2 < q[0] or rr[0] - 2 > q[2] or rr[3] + 2 < q[1] or rr[1] - 2 > q[3]) for q in rects + placed):
+                    continue
+                chosen = rr
+                break
+        if chosen is None:
             REG.append({"layer": "page", "kind": "pill_missing", "text": lab1, "rect": None, "container": None})
             continue
         placed.append(chosen)
